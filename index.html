@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#211638">
+<title>Una pequeña sorpresa para ti ✨</title>
+<style>
+:root{--night:#171126;--plum:#302044;--lav:#cbb7f2;--pink:#f5c8df;--gold:#f6df9a;--cream:#fff8f1}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--cream);font-family:Georgia,'Times New Roman',serif;background:radial-gradient(ellipse at 20% 5%,#55406b 0,transparent 34%),radial-gradient(ellipse at 90% 35%,#39264f 0,transparent 35%),linear-gradient(160deg,#171126,#241832 58%,#171126);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background-image:radial-gradient(1px 1px at 20% 30%,#fff 99%,transparent),radial-gradient(2px 2px at 70% 15%,#fff 99%,transparent),radial-gradient(1px 1px at 40% 80%,#fff 99%,transparent),radial-gradient(1px 1px at 85% 70%,#fff 99%,transparent);background-size:170px 190px,230px 240px,190px 210px,260px 230px;z-index:-1}
+button{font:inherit}
+.wrap{width:min(940px,92%);margin:auto}
+.hero{min-height:100svh;display:grid;place-items:center;text-align:center;padding:65px 18px 55px;position:relative}
+.hero-inner{max-width:760px}
+.eyebrow{letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font:11px Arial,sans-serif}
+h1{font-size:clamp(2.7rem,9vw,5.8rem);line-height:.98;font-weight:400;margin:22px 0;color:#fff2fa;text-shadow:0 0 35px #d5a9e955}
+h1 em{color:var(--pink);font-weight:400}
+.subtitle{font-size:clamp(1.05rem,3vw,1.35rem);line-height:1.7;color:#e6d8ed;max-width:590px;margin:24px auto}
+.stars{color:var(--gold);letter-spacing:.5em;font-size:19px}
+.cta,.music-btn{border:1px solid #e8c9ef88;background:#ffffff12;color:#fff;border-radius:999px;padding:13px 23px;cursor:pointer;transition:.25s;backdrop-filter:blur(8px)}
+.cta:hover,.music-btn:hover{background:#ffffff25;transform:translateY(-2px)}
+.scroll{margin-top:38px;color:#d8c8e4;font:11px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase}
+section{padding:76px 0}
+.section-title{text-align:center;font-size:clamp(2rem,6vw,3rem);font-weight:400;color:#f8e5f1;margin:0 0 13px}
+.section-sub{text-align:center;color:#d5c5dd;line-height:1.7;max-width:620px;margin:0 auto 34px;font-size:1.04rem}
+.glass{background:linear-gradient(135deg,#ffffff12,#ffffff07);border:1px solid #f3dff02b;border-radius:26px;box-shadow:0 20px 60px #08051035;backdrop-filter:blur(10px)}
+.letter{max-width:720px;margin:auto;padding:clamp(25px,6vw,52px);position:relative}
+.letter:before{content:"✦";position:absolute;right:27px;top:18px;color:var(--gold);font-size:23px}
+.letter p{font-size:clamp(1.05rem,2.8vw,1.22rem);line-height:1.95;color:#f6eaf4;margin:0 0 18px}
+.signature{text-align:right;color:var(--pink)!important;font-style:italic;margin-top:25px!important}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.photo{padding:9px;transform:rotate(-1deg);transition:.3s}
+.photo:nth-child(2){transform:rotate(1.4deg);margin-top:24px}
+.photo:nth-child(3){transform:rotate(-.5deg)}
+.photo:hover{transform:translateY(-7px) rotate(0)}
+.photo img{width:100%;height:310px;object-fit:cover;border-radius:17px;display:block}
+.caption{text-align:center;color:#ead8e8;padding:13px 5px 7px;font-style:italic;font-size:.98rem}
+.guardian{max-width:700px;margin:auto;padding:34px 28px;text-align:center}
+.dog{width:130px;height:130px;margin:0 auto 15px;display:block;filter:drop-shadow(0 8px 15px #09061177)}
+.guardian p{font-size:1.15rem;line-height:1.85;color:#f4e8f3}
+.reveal{max-width:650px;margin:auto;text-align:center;padding:34px 25px}
+.reveal .secret{min-height:72px;display:grid;place-items:center;color:#f5d9eb;font-size:1.25rem;line-height:1.6;margin:20px auto}
+footer{text-align:center;padding:55px 18px 80px;color:#d7c5df}
+footer .big{font-size:clamp(2rem,6vw,3.3rem);color:var(--pink);font-weight:400;margin:12px}
+.music{position:fixed;right:16px;bottom:16px;z-index:10;display:flex;gap:8px;align-items:center}
+.music-btn{padding:11px 15px;font:12px Arial,sans-serif;background:#251a37e8;border-color:#d9b8e077}
+.note{font:11px Arial,sans-serif;color:#d9c9e1}
+.spark{position:absolute;color:#f7dfaa;opacity:.65;animation:twinkle 3s infinite ease-in-out}
+@keyframes twinkle{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1.2)}}
+@media(max-width:700px){.gallery{grid-template-columns:1fr;max-width:420px;margin:auto;gap:22px}.photo:nth-child(2){margin-top:0}.photo img{height:auto;max-height:440px}.music{right:10px;bottom:10px}.note{display:none}section{padding:58px 0}}
+</style>
+</head>
+<body>
+<div class="music"><span class="note">Una canción para acompañar este momento</span><button class="music-btn" id="musicToggle">♫ Escuchar</button></div>
+<audio id="song" preload="metadata" loop></audio>
+<header class="hero">
+ <span class="spark" style="top:18%;left:13%">✧</span><span class="spark" style="top:27%;right:14%;animation-delay:1s">✦</span><span class="spark" style="bottom:22%;left:22%;animation-delay:1.5s">✧</span>
+ <div class="hero-inner">
+  <div class="stars">✧　✦　✧</div><p class="eyebrow">Una sorpresa hecha con cariño</p>
+  <h1>Para ti,<br><em>Itzel</em></h1>
+  <p class="subtitle">Hay regalos que no necesitan envoltura; basta con guardar en ellos un poquito de todo lo bonito que alguien nos hace sentir.</p>
+  <button class="cta" onclick="document.getElementById('carta').scrollIntoView({behavior:'smooth'})">Descubre tu sorpresa ✨</button>
+  <div class="scroll">Desliza para comenzar　↓</div>
+ </div>
+</header>
+<main class="wrap">
+<section id="carta">
+ <h2 class="section-title">Unas palabras para ti</h2>
+ <p class="section-sub">Porque hay cosas que merecen decirse con calma.</p>
+ <article class="glass letter">
+  <p>Hoy quería regalarte algo que no cupiera en una caja: unas palabras hechas con cariño. Deseo que este nuevo año te acerque a todo lo que te hace feliz, que encuentres motivos para sonreír incluso en los días difíciles y que nunca olvides lo especial que eres. Gracias por estar en mi vida y por dejar una huella tan bonita en mí. Que la vida te trate con la misma ternura que tú puedes despertar.</p>
+  <p class="signature">Con mucho amor, Mario.</p>
+ </article>
+</section>
+<section id="recuerdos">
+ <h2 class="section-title">Pequeños pedacitos de felicidad</h2>
+ <p class="section-sub">Algunos instantes merecen quedarse un ratito más. Estos son tres de esos recuerdos.</p>
+ <div class="gallery">
+  <div class="glass photo"><img id="pic1" alt="Un recuerdo compartido"><div class="caption">Un momento que guardo con cariño.</div></div>
+  <div class="glass photo"><img id="pic2" alt="Una sonrisa especial"><div class="caption">Una belleza que ilumina hasta los días comunes.</div></div>
+  <div class="glass photo"><img id="pic3" alt="Un instante junto al mar"><div class="caption">Que nunca te falten lugares que te hagan sentir en paz.</div></div>
+ </div>
+</section>
+<section id="guardiana">
+ <h2 class="section-title">Tu pequeña guardiana</h2>
+ <p class="section-sub">Una compañera diminuta para una aventura enorme.</p>
+ <div class="glass guardian">
+  <svg class="dog" viewBox="0 0 180 180" role="img" aria-label="Perrito schnauzer negro, con cejas, hocico y barba">
+  <defs>
+    <linearGradient id="fur" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38333e"/><stop offset=".55" stop-color="#17151d"/><stop offset="1" stop-color="#08080d"/></linearGradient>
+    <linearGradient id="silver" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e4dce7"/><stop offset="1" stop-color="#9b91a5"/></linearGradient>
+  </defs>
+  <!-- ears -->
+  <path d="M48 48Q23 20 19 50L27 103Q35 116 53 92Z" fill="#17151d" stroke="#776c80" stroke-width="2"/>
+  <path d="M132 48Q157 20 161 50L153 103Q145 116 127 92Z" fill="#17151d" stroke="#776c80" stroke-width="2"/>
+  <!-- head -->
+  <path d="M43 53Q47 22 90 22Q133 22 137 53L143 104Q139 151 90 158Q41 151 37 104Z" fill="url(#fur)" stroke="#8e8297" stroke-width="2.5"/>
+  <!-- eyebrows -->
+  <path d="M49 71Q65 54 79 69M101 69Q115 54 131 71" fill="none" stroke="url(#silver)" stroke-width="10" stroke-linecap="round"/>
+  <!-- eyes -->
+  <ellipse cx="65" cy="80" rx="7" ry="8" fill="#f7e9cf"/><ellipse cx="115" cy="80" rx="7" ry="8" fill="#f7e9cf"/>
+  <ellipse cx="66" cy="81" rx="3.7" ry="5.5" fill="#17131b"/><ellipse cx="114" cy="81" rx="3.7" ry="5.5" fill="#17131b"/>
+  <circle cx="67" cy="79" r="1.6" fill="white"/><circle cx="115" cy="79" r="1.6" fill="white"/>
+  <!-- muzzle and beard -->
+  <path d="M55 94Q65 87 79 94Q90 101 101 94Q115 87 125 94Q134 109 123 127Q112 145 90 145Q68 145 57 127Q46 109 55 94Z" fill="url(#silver)"/>
+  <ellipse cx="90" cy="99" rx="12" ry="8" fill="#09080d"/>
+  <path d="M90 106Q86 116 77 115M90 106Q94 116 103 115" fill="none" stroke="#554c5d" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M58 117Q55 138 76 151Q82 155 90 151Q98 155 104 151Q125 138 122 117Q110 130 90 128Q70 130 58 117Z" fill="#b8aebe"/>
+  <path d="M69 133Q78 141 90 137Q102 141 111 133" fill="none" stroke="#82788b" stroke-width="2" stroke-linecap="round"/>
+  <!-- little collar -->
+  <path d="M55 151Q90 166 125 151L130 161Q90 178 50 161Z" fill="#9a6cae"/>
+  <path d="M90 155L100 164L90 173L80 164Z" fill="#f3d78f" stroke="#d8b968" stroke-width="1.5"/>
+  <path d="M24 24L29 12L34 24L46 29L34 34L29 46L24 34L12 29Z" fill="#f4d88f"/>
+</svg>
+  <p>Ojalá esta pequeña guardiana te acompañe en tu aventura de hoy. Que te recuerde que mereces cariño, calma, risas y muchas cosas bonitas.</p>
+ </div>
+</section>
+
+<section id="acertijo">
+ <h2 class="section-title">Un pequeño acertijo</h2>
+ <p class="section-sub">Antes de continuar, resuelve esta pequeña adivinanza. ♡</p>
+ <div class="glass reveal">
+  <div class="stars">✧　✦　✧</div>
+  <p style="font-size:1.2rem;line-height:1.8;color:#f6eaf4">No se puede envolver, pero es un regalo; no se puede ver, pero se siente. Puede convertir un día cualquiera en uno inolvidable. ¿Qué es?</p>
+  <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:22px 0">
+   <button class="cta riddle-option" data-answer="false">Un reloj</button>
+   <button class="cta riddle-option" data-answer="true">El cariño</button>
+   <button class="cta riddle-option" data-answer="false">Una estrella</button>
+  </div>
+  <div class="secret" id="riddleFeedback" aria-live="polite">Elige una respuesta para descubrir el mensaje.</div>
+ </div>
+</section>
+
+<section id="deseo">
+ <h2 class="section-title">Un deseo para tu nuevo año</h2>
+ <p class="section-sub">Toca la estrellita. Hay un pequeño mensaje esperándote.</p>
+ <div class="glass reveal">
+  <div class="stars">✧　✦　✧</div>
+  <button class="cta" id="wishBtn">Abrir mi deseo ✨</button>
+  <div class="secret" id="wishText">Que este año te sorprenda de las maneras más bonitas.</div>
+ </div>
+</section>
+</main>
+<footer>
+ <div class="stars">✦ ✧ ✦</div>
+ <p class="big">Feliz cumpleaños, Itzel</p>
+ <p>Que la vida te regale tantos motivos para sonreír como estrellas hay en el cielo.</p>
+ <p style="color:#f0cfe2;font-style:italic;margin-top:28px">Con mucho amor, Mario. ♡</p>
+</footer>
+<script>
+document.getElementById('pic1').src='foto1.jpeg';
+document.getElementById('pic2').src='foto2.jpeg';
+document.getElementById('pic3').src='foto3.jpeg';
+document.getElementById('song').src='musica.mp3';
+const song=document.getElementById('song'), toggle=document.getElementById('musicToggle');
+toggle.addEventListener('click',async()=>{if(song.paused){try{await song.play();toggle.textContent='Ⅱ Pausar';}catch(e){toggle.textContent='♫ Intenta de nuevo';}}else{song.pause();toggle.textContent='♫ Escuchar';}});
+
+document.querySelectorAll('.riddle-option').forEach(button=>button.addEventListener('click',()=>{
+ const feedback=document.getElementById('riddleFeedback');
+ if(button.dataset.answer==='true'){
+   feedback.textContent='¡Exacto! El cariño. Y este pequeño regalo está hecho precisamente con mucho de eso. ♡';
+ }else{
+   feedback.textContent='¡Casi! Piensa en algo que se da con el corazón y hace más bonitos los días. Inténtalo otra vez. ✨';
+ }
+}));
+document.getElementById('wishBtn').addEventListener('click',()=>{document.getElementById('wishText').textContent='Que nunca te falte la fuerza para perseguir tus sueños, la calma para disfrutar el camino y personas que te quieran bonito. ¡Te mereces un mundo de cosas lindas!';document.getElementById('wishBtn').textContent='Un abrazo enorme ♡';});
+</script>
+</body></html>
